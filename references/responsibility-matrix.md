@@ -13,12 +13,23 @@
 
 | Series | Patterns (normalized) | Owner |
 |--------|----------------------|-------|
-| DSv4 | deepseekv4flash, deepseekv4pro, dsv4, deepseekv4 | @{{DSv4_OWNER}} |
-| GLM | glm4.1, glm4.5, glm4.6, glm4.7, glm5.1, glm5.2, glm4, glm5 | @{{GLM_OWNER}} |
-| Kimi | kimik2.5, kimik2.6, kimik2.7, kimik2. | @{{Kimi_OWNER}} |
-| Qwen3-next | qwen3next | @{{Qwen3_OWNER}} |
-| DSv31 | deepseekr1, deepseekv3.1, deepseekv31, dsv31, dsv3.1 | @{{DSv31_OWNER}} |
-| DSv32 | deepseekv3.2, deepseekv32, dsv32, dsv3.2 | @{{DSv32_OWNER}} |
+| DSv4 | deepseekv4flash, deepseekv4pro, dsv4, deepseekv4 | @GDzhu01 |
+| GLM | glm4.1, glm4.5, glm4.6, glm4.7, glm5.1, glm5.2, glm4, glm5 | @ZYang6263 |
+| Kimi | kimik2.5, kimik2.6, kimik2.7, kimik2. | @aipaes |
+| Qwen3-next | qwen3next, qwen3 next | @shaopeng666 |
+| DSv31 | deepseekr1, deepseekv3.1, deepseekv31, dsv31, dsv3.1 | @dragondream-chen |
+| DSv32 | deepseekv3.2, deepseekv32, dsv32, dsv3.2 | @wangzhishenghw |
+
+### GLM Series Detail
+
+`GLM4.x` is a collective name covering these sub-versions:
+
+| Sub-version | Common Spellings |
+|-------------|-----------------|
+| GLM4.1 | `GLM4.1V-9B-Thinking`, `GLM-4.1V-Thinking`, `GLM-4.1V-9B`, `GLM4.1V` |
+| GLM4.5 | `GLM4.5`, `GLM-4.5`, `GLM4.5V`, `GLM-4.5V` |
+| GLM4.6 | `GLM4.6`, `GLM-4.6`, `GLM4.6V`, `GLM-4.6V` |
+| GLM4.7 | `GLM4.7`, `GLM-4.7`, `GLM4.7-Flash`, `GLM-4.7-Flash`, `GLM4.7-W8A8` |
 
 ## Matching Rules
 
@@ -30,18 +41,31 @@
 
 ## Triagers
 
-<!-- Populated from config.json -->
+Known triagers who actively process issues:
 
-Known triagers who actively process issues: {{TRIAGERS}}
+| GitHub Handle | Scope |
+|---------------|-------|
+| Dawn952 | `/wait-feedback` label |
 
 ## Maintainers
 
-<!-- Populated from config.json -->
+Maintainers authorized to distribute and close issues:
 
-Maintainers authorized to close issues: {{MAINTAINERS}}
+| GitHub Handle |
+|---------------|
+| Nagisa125 |
+| Dawn952 |
+| kunpengW-code |
+| ZT-AIA |
+| lilinsiman |
+| weiguihua2 |
+| MengqingCao |
+| Tflowers-0129 |
+| wangzhishenghw |
 
 ## Update History
 
 | Date | Change | Author |
 |------|--------|--------|
-| {{DATE}} | Initial setup via install.sh | {{USER}} |
+| 2026-07-15 | Initial creation | Dawn952 |
+| 2026-07-23 | Parameterized for config.json, added install wizard | Dawn952 |

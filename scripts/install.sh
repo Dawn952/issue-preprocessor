@@ -127,18 +127,23 @@ configure_labels() {
 # ── Prompt for user identity ─────────────────────────────────────────────────
 configure_identity() {
     echo ""
-    print_step "Step 3/5: Your Identity"
+    print_step "Step 3/5: Team Identity"
 
     local detected
     detected=$(detect_username)
     local user
     user=$(ask "Your GitHub username" "$detected")
 
+    # Read default triagers/maintainers from template
+    local default_triagers default_maintainers
+    default_triagers=$(jq -r '.triagers | join(", ")' "$TEMPLATE_FILE" 2>/dev/null || echo "")
+    default_maintainers=$(jq -r '.maintainers | join(", ")' "$TEMPLATE_FILE" 2>/dev/null || echo "")
+
     local triagers_raw
-    triagers_raw=$(ask_list "Known triagers who actively process issues" "$user")
+    triagers_raw=$(ask_list "Triagers who actively process issues" "$default_triagers")
 
     local maintainers_raw
-    maintainers_raw=$(ask_list "Maintainers who can close issues (comma-separated)" "$user")
+    maintainers_raw=$(ask_list "Maintainers who can distribute/close issues" "$default_maintainers")
 
     echo "${user}|${triagers_raw}|${maintainers_raw}"
 }
@@ -166,14 +171,18 @@ configure_models() {
     model_count=$(echo "$default_models" | jq 'length' 2>/dev/null || echo "0")
 
     for i in $(seq 0 $((model_count - 1))); do
-        local series
+        local series default_owner patterns
         series=$(echo "$default_models" | jq -r ".[$i].series" 2>/dev/null)
-        local patterns
+        default_owner=$(echo "$default_models" | jq -r ".[$i].owner // \"\"" 2>/dev/null)
         patterns=$(echo "$default_models" | jq -r ".[$i].title_patterns | join(\", \")" 2>/dev/null)
 
         echo -e "  ${BOLD}Model: ${series}${RESET} (patterns: ${patterns})"
         local owner
-        owner=$(ask "  → Owner GitHub handle" "")
+        if [ -n "$default_owner" ] && [ "$default_owner" != "null" ]; then
+            owner=$(ask "  → Owner GitHub handle" "$default_owner")
+        else
+            owner=$(ask "  → Owner GitHub handle" "")
+        fi
         if [ -z "$owner" ]; then
             echo -e "  ${YELLOW}  (skipped — no owner assigned)${RESET}"
         fi

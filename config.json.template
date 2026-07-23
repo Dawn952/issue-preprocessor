@@ -4,44 +4,48 @@
   "include_label": "llm-model",
   "exclude_labels": ["wait-feedback", "closed", "stale"],
   "user": "",
-  "triagers": [],
-  "maintainers": [],
+  "triagers": ["Dawn952"],
+  "maintainers": [
+    "Nagisa125", "Dawn952", "kunpengW-code", "ZT-AIA",
+    "lilinsiman", "weiguihua2", "MengqingCao", "Tflowers-0129",
+    "wangzhishenghw"
+  ],
   "models": [
     {
       "series": "DSv4",
       "title_patterns": ["deepseekv4flash", "deepseekv4pro", "dsv4", "deepseekv4"],
       "body_patterns": ["deepseekv4flash", "deepseekv4pro", "dsv4"],
-      "owner": ""
+      "owner": "GDzhu01"
     },
     {
       "series": "GLM",
       "title_patterns": ["glm4.1", "glm4.5", "glm4.6", "glm4.7", "glm5.1", "glm5.2", "glm4", "glm5"],
       "body_patterns": ["glm4.5", "glm4.6", "glm4.7", "glm5.1", "glm5.2", "glm4", "glm5"],
-      "owner": ""
+      "owner": "ZYang6263"
     },
     {
       "series": "Kimi",
       "title_patterns": ["kimik2.5", "kimik2.6", "kimik2.7", "kimik2."],
       "body_patterns": ["kimik2.5", "kimik2.6", "kimik2.7"],
-      "owner": ""
+      "owner": "aipaes"
     },
     {
       "series": "Qwen3-next",
-      "title_patterns": ["qwen3next", "qwen3next"],
+      "title_patterns": ["qwen3next", "qwen3 next"],
       "body_patterns": ["qwen3next"],
-      "owner": ""
+      "owner": "shaopeng666"
     },
     {
       "series": "DSv31",
       "title_patterns": ["deepseekr1", "deepseekv3.1", "deepseekv31", "dsv31", "dsv3.1"],
       "body_patterns": ["deepseekr1", "deepseekv3.1", "dsv31"],
-      "owner": ""
+      "owner": "dragondream-chen"
     },
     {
       "series": "DSv32",
       "title_patterns": ["deepseekv3.2", "deepseekv32", "dsv32", "dsv3.2"],
       "body_patterns": ["deepseekv3.2", "dsv32"],
-      "owner": ""
+      "owner": "wangzhishenghw"
     }
   ],
   "schedule": {
